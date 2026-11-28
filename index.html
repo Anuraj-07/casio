@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASIO Payback Programme</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0b1530;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 24px 0 0;
+  }
+  .page {
+    width: 100%;
+    max-width: 420px;
+    background-color: #1c3f94;
+    background-image: radial-gradient(rgba(255,255,255,.18) 1.5px, transparent 1.6px);
+    background-size: 22px 22px;
+    border-radius: 16px 16px 0 0;
+    padding: 34px 22px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .brand { font-size: 38px; font-weight: 800; letter-spacing: 6px; }
+  .title-box {
+    border: 2px dashed rgba(255,255,255,.8);
+    border-radius: 18px;
+    margin: 22px 0 26px;
+    padding: 18px 10px;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .title-box span { color: #f4d37a; display: block; }
+  .sub { font-size: 18px; font-weight: 600; line-height: 1.4; }
+  .sub b { color: #f4d37a; font-weight: 700; }
+
+  /* Calculator */
+  .calc {
+    width: 250px;
+    margin: 22px auto 14px;
+    background: #23282f;
+    border: 4px solid #5a6270;
+    border-radius: 26px;
+    padding: 14px 14px 18px;
+    box-shadow: 0 12px 28px rgba(0,0,0,.4);
+  }
+  .calc-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
+  .solar { width: 100px; height: 14px; background: #4a1d22; border: 1px solid #6a717d; border-radius: 3px; }
+  .screen {
+    background: #d8dfcf;
+    border-radius: 6px;
+    margin: 12px 0 8px;
+    padding: 10px 8px;
+    color: #222;
+    font-size: 10px;
+  }
+  .screen .home { font-weight: 700; margin-bottom: 8px; }
+  .screen .tabs { display: flex; justify-content: space-between; }
+  .screen .tabs .on { background: #222; color: #d8dfcf; padding: 1px 5px; border-radius: 3px; }
+  .model { text-align: right; font-size: 9px; letter-spacing: 2px; color: #aab; margin-bottom: 8px; }
+  .keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px 8px; }
+  .key {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 9px;
+    font-weight: 700;
+    background: #3b424d;
+    color: #fff;
+    border: 1px solid #5a6270;
+    cursor: pointer;
+    transition: transform .08s;
+  }
+  .key:active { transform: scale(.9); }
+  .key.num { background: #b9c0c9; color: #222; }
+  .key.gold { background: #e6c97c; }
+
+  .tagline { font-size: 19px; font-weight: 600; margin: 8px 0 14px; }
+
+  /* Claim card */
+  .claim {
+    background: #f1f4fa;
+    color: #1c3f94;
+    border-radius: 6px;
+    padding: 20px 16px 30px;
+    position: relative;
+    margin: 0 -2px;
+  }
+  .claim::before {
+    content: "";
+    position: absolute; top: -10px; left: 50%;
+    transform: translateX(-50%);
+    border: 10px solid transparent; border-top: 0; border-bottom-color: #f1f4fa;
+  }
+  .claim h2 { font-size: 19px; font-weight: 600; color: #1c3f94; }
+  .claim h2 strong { font-weight: 800; }
+  .pill {
+    display: inline-block;
+    background: #1c3f94;
+    color: #fff;
+    border-radius: 6px;
+    padding: 5px 0;
+    width: 76%;
+    margin: 8px 0 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  #qr { display: block; margin: 0 auto; width: 168px; height: 168px; }
+  .worth { margin-top: 10px; font-size: 18px; font-weight: 600; }
+  .amount { font-size: 34px; font-weight: 800; line-height: 1.1; }
+  .sn { text-align: left; font-size: 12px; letter-spacing: 1px; color: #5b6b90; margin-top: 14px; padding-left: 6px; }
+
+  .coin {
+    position: absolute;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ffe9a0, #e8b53a 60%, #b98616);
+    border: 5px solid #f3cf6a;
+    display: grid; place-items: center;
+    font-size: 40px; font-weight: 800; color: #8a5a00;
+    box-shadow: 0 8px 14px rgba(0,0,0,.3);
+  }
+  .coin.l { left: -20px; bottom: -22px; transform: rotate(12deg); }
+  .coin.r { right: -14px; bottom: -34px; transform: rotate(-14deg); }
+
+  .tnc { text-align: left; font-size: 12px; opacity: .85; padding: 16px 4px 12px; }
+  footer {
+    background: #0b1530;
+    margin: 0 -22px;
+    padding: 16px;
+    font-size: 14px;
+    letter-spacing: .5px;
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <div class="brand">CASIO</div>
+
+    <div class="title-box"><span>Classwiz Payback</span>Programme.</div>
+
+    <p class="sub">Unlock Cashback with every<br><b>SC-991 Calculator*</b></p>
+
+    <div class="calc" aria-label="Calculator illustration">
+      <div class="calc-top"><span>CASIO</span><div class="solar"></div></div>
+      <div class="screen">
+        <div class="home">HOME</div>
+        <div class="tabs"><span class="on">Spreadsheet</span><span>Table</span><span>Equation</span></div>
+      </div>
+      <div class="model">CLASSWIZ</div>
+      <div class="keys" id="keys"></div>
+    </div>
+
+    <p class="tagline">Get rewarded for choosing smart.</p>
+
+    <section class="claim">
+      <div class="coin l">₹</div>
+      <div class="coin r">₹</div>
+      <h2>Scan to Claim Your</h2>
+      <div class="pill">CASHBACK</div>
+      <canvas id="qr" width="168" height="168" aria-label="Demo QR placeholder (not scannable)"></canvas>
+      <p class="worth">Worth up to</p>
+      <p class="amount">₹1695</p>
+      <p class="sn">SN: CCPP0000000000</p>
+    </section>
+
+    <p class="tnc">*T&amp;C applies<br>*Product image shown is for representation purpose only.</p>
+
+    <footer>&copy; <span id="yr">2026</span> ANURAJ. All rights reserved.</footer>
+  </main>
+
+<script>
+  // Calculator keys
+  const layout = [
+    ["", "gold"], ["x", ""], ["f(x)", ""], ["▢", ""], ["⚙", ""],
+    ["x", ""], ["÷", ""], ["√", ""], ["x²", ""], ["log", ""],
+    ["Ans", ""], ["sin", ""], ["cos", ""], ["tan", ""], ["( )", ""],
+    ["7", "num"], ["8", ""], ["9", "num"], ["⌫", ""], ["AC", ""],
+    ["4", "num"], ["5", ""], ["6", "num"], ["×", ""], ["÷", ""],
+    ["1", "num"], ["2", ""], ["3", "num"], ["+", ""], ["−", ""],
+    ["0", "num"], [".", "num"], ["10ˣ", "num"], ["FMT", ""], ["EXE", ""]
+  ];
+  const nums = ["8", "5", "2"];
+  const keysEl = document.getElementById("keys");
+  layout.forEach(([label, cls]) => {
+    const k = document.createElement("div");
+    k.className = "key " + cls + (nums.includes(label) ? " num" : "");
+    k.textContent = label;
+    keysEl.appendChild(k);
+  });
+
+  // Decorative QR-style pattern (NOT a real, scannable QR code)
+  const c = document.getElementById("qr"), ctx = c.getContext("2d");
+  const N = 25, s = c.width / N;
+  ctx.fillStyle = "#f1f4fa"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = "#1c3f94";
+  let seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (rnd() > 0.52) ctx.fillRect(x * s, y * s, s, s);
+  }
+  function finder(cx, cy) {
+    ctx.fillStyle = "#f1f4fa"; ctx.fillRect(cx * s - s, cy * s - s, 9 * s, 9 * s);
+    ctx.fillStyle = "#1c3f94"; ctx.fillRect(cx * s, cy * s, 7 * s, 7 * s);
+    ctx.fillStyle = "#f1f4fa"; ctx.fillRect((cx + 1) * s, (cy + 1) * s, 5 * s, 5 * s);
+    ctx.fillStyle = "#1c3f94"; ctx.fillRect((cx + 2) * s, (cy + 2) * s, 3 * s, 3 * s);
+  }
+  finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
